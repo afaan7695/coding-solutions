@@ -15,7 +15,7 @@ If the `reshape` operation with given parameters is possible and legal, output t
  
 
 Original
-C++
+C
  **Example 1:** 
 
 ```
@@ -44,31 +44,48 @@ Output: [[1,2],[3,4]]
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 1 ms (beats 46.13%)  
-**Memory:** 15.1 MB (beats 60.64%)  
-**Submitted:** 2026-11-20T12:40:52.408Z  
+**Language:** C  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 15.7 MB (beats 59.51%)  
+**Submitted:** 2026-12-02T15:20:42.111Z  
 
-```cpp
-class Solution {
-public:
-    vector<vector<int>> matrixReshape(vector<vector<int>>& mat, int r, int c) {
-        int m = mat.size();
-        int n = mat[0].size();
+```c
+#include <stdlib.h>
 
-        if (m * n != r * c) {
-            return mat;
+int** matrixReshape(int** mat, int matSize, int* matColSize,
+                    int r, int c, int* returnSize,
+                    int** returnColumnSizes) {
+
+    int m = matSize;
+    int n = matColSize[0];
+
+    if (m * n != r * c) {
+        *returnSize = m;
+        *returnColumnSizes = malloc(m * sizeof(int));
+
+        for (int i = 0; i < m; i++) {
+            (*returnColumnSizes)[i] = matColSize[i];
         }
 
-        vector<vector<int>> ans(r, vector<int>(c));
-
-        for (int i = 0; i < m * n; i++) {
-            ans[i / c][i % c] = mat[i / n][i % n];
-        }
-
-        return ans;
+        return mat;
     }
-};
+
+    int** ans = malloc(r * sizeof(int*));
+    *returnColumnSizes = malloc(r * sizeof(int));
+
+    for (int i = 0; i < r; i++) {
+        ans[i] = malloc(c * sizeof(int));
+        (*returnColumnSizes)[i] = c;
+    }
+
+    for (int i = 0; i < m * n; i++) {
+        ans[i / c][i % c] = mat[i / n][i % n];
+    }
+
+    *returnSize = r;
+
+    return ans;
+}
 ```
 
 ---
