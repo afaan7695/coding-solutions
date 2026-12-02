@@ -11,7 +11,7 @@ The  **transpose**  of a matrix is the matrix flipped over its main diagonal, sw
  
 
 Original
-C++
+C
  **Example 1:** 
 
 ```
@@ -40,30 +40,40 @@ Output: [[1,4],[2,5],[3,6]]
 
 ## Solution
 
-**Language:** C++  
+**Language:** C  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 15 MB (beats 81.06%)  
-**Submitted:** 2026-11-20T12:38:51.671Z  
+**Memory:** 15.8 MB (beats 90.05%)  
+**Submitted:** 2026-12-02T15:19:01.932Z  
 
-```cpp
-class Solution {
-public:
-    vector<vector<int>> transpose(vector<vector<int>>& matrix) {
-        int m = matrix.size();
-        int n = matrix[0].size();
+```c
 
-        vector<vector<int>> ans(n, vector<int>(m));
 
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                ans[j][i] = matrix[i][j];
-            }
-        }
+int** transpose(int** matrix, int matrixSize,
+                int* matrixColSize, int* returnSize,
+                int** returnColumnSizes) {
 
-        return ans;
+    int m = matrixSize;
+    int n = matrixColSize[0];
+
+    int** ans = malloc(n * sizeof(int*));
+
+    *returnColumnSizes = malloc(n * sizeof(int));
+
+    for (int i = 0; i < n; i++) {
+        ans[i] = malloc(m * sizeof(int));
+        (*returnColumnSizes)[i] = m;
     }
-};
 
+    for (int i = 0; i < m; i++) {
+        for (int j = 0; j < n; j++) {
+            ans[j][i] = matrix[i][j];
+        }
+    }
+
+    *returnSize = n;
+
+    return ans;
+}
 ```
 
 ---
