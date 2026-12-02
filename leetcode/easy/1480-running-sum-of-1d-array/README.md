@@ -11,7 +11,7 @@ Return the running sum of `nums`.
  
 
 Original
-C++
+C
  **Example 1:** 
 
 ```
@@ -45,21 +45,22 @@ Output: [3,4,6,16,17]
 
 ## Solution
 
-**Language:** C++  
+**Language:** C  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.5 MB (beats 44.45%)  
-**Submitted:** 2026-11-20T12:35:52.267Z  
+**Memory:** 11.8 MB (beats 31.81%)  
+**Submitted:** 2026-12-02T15:16:06.194Z  
 
-```cpp
-class Solution {
-public:
-    vector<int> runningSum(vector<int>& nums) {
-        for (int i = 1; i < nums.size(); i++) {
-            nums[i] = nums[i] + nums[i - 1];
-        }
-        return nums;
+```c
+int* runningSum(int* nums, int numsSize, int* returnSize) {
+
+    for (int i = 1; i < numsSize; i++) {
+        nums[i] = nums[i] + nums[i - 1];
     }
-};
+
+    *returnSize = numsSize;
+
+    return nums;
+}
 ```
 
 ---
