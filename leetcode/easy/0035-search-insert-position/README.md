@@ -11,7 +11,7 @@ You must write an algorithm with `O(log n)` runtime complexity.
  
 
 Original
-C++
+C
  **Example 1:** 
 
 ```
@@ -47,35 +47,32 @@ Output: 4
 
 ## Solution
 
-**Language:** C++  
+**Language:** C  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 13.5 MB (beats 94.26%)  
-**Submitted:** 2026-11-20T12:43:08.896Z  
+**Memory:** 8.8 MB (beats 48.99%)  
+**Submitted:** 2026-12-02T15:22:39.127Z  
 
-```cpp
-class Solution {
-public:
-    int searchInsert(vector<int>& nums, int target) {
-        int low = 0;
-        int high = nums.size() - 1;
+```c
+int searchInsert(int* nums, int numsSize, int target) {
+    int low = 0;
+    int high = numsSize - 1;
 
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
 
-            if (nums[mid] == target) {
-                return mid;
-            }
-            else if (nums[mid] < target) {
-                low = mid + 1;
-            }
-            else {
-                high = mid - 1;
-            }
+        if (nums[mid] == target) {
+            return mid;
         }
-
-        return low;
+        else if (nums[mid] < target) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
     }
-};
+
+    return low;
+}
 ```
 
 ---
